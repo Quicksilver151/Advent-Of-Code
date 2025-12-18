@@ -1,4 +1,5 @@
+#![allow(unused)]
 
-pub fn main() {
+pub fn main(input: String) {
 
 }

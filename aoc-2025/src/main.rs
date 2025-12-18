@@ -1,3 +1,5 @@
+#![allow(unused)]
+
 mod day01;
 mod day02;
 mod day03;
@@ -23,13 +25,9 @@ mod day22;
 mod day23;
 mod day24;
 mod day25;
-mod day26;
-mod day27;
-mod day28;
-mod day29;
-mod day30;
 
 use std::env;
+use std::fs;
 
 fn main() {
     let arg = env::args().nth(1)
@@ -37,44 +35,57 @@ fn main() {
 
     let day = arg.trim_start_matches("day");
 
-    let message: String = format!("Running day {}", day);
 
+
+
+    let day: usize = day.parse().expect("Invalid day");
+
+    if day > 25 || day < 1 {
+        eprintln!("Day {} does not exist", day);
+        return;
+    }
+
+    let data_file = format!("data/day{:02}.dat", day);
+    let data = match fs::read_to_string(data_file) {
+        Ok(data) => data,
+        Err(e) => {
+            eprintln!("Data file for day {} does not exist", day);
+            return;
+        }
+    };
+
+    let message: String = format!("Running day {}", day);
     println!("{}", message);
     println!("{}", "=".repeat(message.len()));
 
 
     match day {
-        "1" | "01" => day01::main(),
-        "2" | "02" => day02::main(),
-        "3" | "03" => day03::main(),
-        "4" | "04" => day04::main(),
-        "5" | "05" => day05::main(),
-        "6" | "06" => day06::main(),
-        "7" | "07" => day07::main(),
-        "8" | "08" => day08::main(),
-        "9" | "09" => day09::main(),
-        "10" => day10::main(),
-        "11" => day11::main(),
-        "12" => day12::main(),
-        "13" => day13::main(),
-        "14" => day14::main(),
-        "15" => day15::main(),
-        "16" => day16::main(),
-        "17" => day17::main(),
-        "18" => day18::main(),
-        "19" => day19::main(),
-        "20" => day20::main(),
-        "21" => day21::main(),
-        "22" => day22::main(),
-        "23" => day23::main(),
-        "24" => day24::main(),
-        "25" => day25::main(),
-        "26" => day26::main(),
-        "27" => day27::main(),
-        "28" => day28::main(),
-        "29" => day29::main(),
-        "30" => day30::main(),
-        _ => {
+        01 => day01::main(data),
+        02 => day02::main(data),
+        03 => day03::main(data),
+        04 => day04::main(data),
+        05 => day05::main(data),
+        06 => day06::main(data),
+        07 => day07::main(data),
+        08 => day08::main(data),
+        09 => day09::main(data),
+        10 => day10::main(data),
+        11 => day11::main(data),
+        12 => day12::main(data),
+        13 => day13::main(data),
+        14 => day14::main(data),
+        15 => day15::main(data),
+        16 => day16::main(data),
+        17 => day17::main(data),
+        18 => day18::main(data),
+        19 => day19::main(data),
+        20 => day20::main(data),
+        21 => day21::main(data),
+        22 => day22::main(data),
+        23 => day23::main(data),
+        24 => day24::main(data),
+        25 => day25::main(data),
+        __ => {
             eprintln!("Day {} does not exist", arg);
         }
     }
