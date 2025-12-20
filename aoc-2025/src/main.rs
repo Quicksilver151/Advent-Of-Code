@@ -82,14 +82,14 @@ fn main() {
 
     match part {
         Some('a') => {
-            part_a(input);
             println!("\nRunning day {}a", day);
             println!("{}", "=".repeat(14));
+            part_a(input);
         }
         Some('b') => {
-            part_b(input);
             println!("\nRunning day {}b", day);
             println!("{}", "=".repeat(14));
+            part_b(input);
         }
         None => {
             println!("\nRunning day {}a", day);
