@@ -6,6 +6,14 @@ static TEST_DATA: &'static str = "11-22,95-115,998-1012,1188511880-1188511890,22
 // n where, from 1 to half the number of characters:
 // loop through n number of characters to check if they repeat
 
+fn sum_strings(input: &[String]) -> String {
+    let mut result: String = "".to_string();
+    for i in 0..input.len() {
+        result = result + &input[i];
+    }
+    return result;
+}
+
 pub fn main(input: String) {
 
     let data = input;
@@ -22,12 +30,6 @@ pub fn main(input: String) {
         for i in range[0]..range[1]+1 {
             let number = i.to_string();
 
-            let splits = number.split_at(number.len() / 2);
-
-            if splits.0 == splits.1 {
-                // values.push(i);
-            }
-
             let number_len = number.len();
 
             // get all the numbers number_len is divisible by
@@ -39,15 +41,7 @@ pub fn main(input: String) {
             }
             for divider in dividers {
                 let mut splits: Vec<String> = number.chars().map(|x|x.to_string()).collect();
-                match divider {
-                    1 => {},
-                    2 => splits = splits.chunks(2).map(|x| x[0].to_string()+ &x[1].to_string()).collect(),
-                    3 => splits = splits.chunks(3).map(|x| x[0].to_string()+ &x[1].to_string()+ &x[2].to_string()).collect(),
-                    4 => splits = splits.chunks(4).map(|x| x[0].to_string()+ &x[1].to_string()+ &x[2].to_string()+ &x[3].to_string()).collect(),
-                    5 => splits = splits.chunks(5).map(|x| x[0].to_string()+ &x[1].to_string()+ &x[2].to_string()+ &x[3].to_string()+ &x[4].to_string()).collect(),
-                    6 => splits = splits.chunks(6).map(|x| x[0].to_string()+ &x[1].to_string()+ &x[2].to_string()+ &x[3].to_string()+ &x[4].to_string()+ &x[5].to_string()).collect(),
-                    _ => continue
-                }
+                splits = splits.chunks(divider).map(sum_strings).collect();
                 if splits.len() == 1 {
                     continue;
                 }
