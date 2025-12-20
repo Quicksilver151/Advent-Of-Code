@@ -6,14 +6,6 @@ static TEST_DATA: &'static str = "11-22,95-115,998-1012,1188511880-1188511890,22
 // n where, from 1 to half the number of characters:
 // loop through n number of characters to check if they repeat
 
-fn sum_strings(input: &[String]) -> String {
-    let mut result: String = "".to_string();
-    for i in 0..input.len() {
-        result = result + &input[i];
-    }
-    return result;
-}
-
 pub fn main(input: String) {
 
     let data = input;
@@ -41,7 +33,7 @@ pub fn main(input: String) {
             }
             for divider in dividers {
                 let mut splits: Vec<String> = number.chars().map(|x|x.to_string()).collect();
-                splits = splits.chunks(divider).map(sum_strings).collect();
+                splits = splits.chunks(divider).map(|x| x.join("")).collect();
                 if splits.len() == 1 {
                     continue;
                 }
