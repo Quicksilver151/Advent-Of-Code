@@ -1,5 +1,7 @@
 #![allow(unused)]
 
+use std::path::absolute;
+
 static TEST_DATA: &'static str =
 "L68
 L30
@@ -20,8 +22,8 @@ impl Dial {
     fn rotate(&mut self, action: DialAction) -> i32 {
 
         match action {
-            DialAction::Left(a) => self.value -= a,
-            DialAction::Right(a) => self.value += a,
+            DialAction::Left(a) => self.value -= a % 100,
+            DialAction::Right(a) => self.value += a % 100,
         };
 
         if self.value < 0 { self.value += 100 };
@@ -66,7 +68,7 @@ pub fn main(input: String) {
         counter += dial.rotate(dial_action);
 
 
-        dbg!(dial.value);
+        // dbg!(dial.value);
     }
 
     // left or right
