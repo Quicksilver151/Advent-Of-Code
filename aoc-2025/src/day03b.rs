@@ -8,14 +8,14 @@ static TEST_DATA: &'static str =
 
 
 // i give up. gpt this sht
-fn max_subsequence(vec: &mut Vec<usize>, size: usize) -> Vec<usize> {
+fn max_subsequence(vec: Vec<usize>, size: usize) -> Vec<usize> {
     let mut stack: Vec<usize> = Vec::with_capacity(vec.len());
     let mut removals = vec.len().saturating_sub(size);
 
-    for &d in vec.iter() {
+    for d in vec.into_iter() {
         while removals > 0
             && !stack.is_empty()
-            && *stack.last().unwrap() < d
+            && stack.last().unwrap() < &d
         {
             stack.pop();
             removals -= 1;
@@ -60,7 +60,7 @@ pub fn main(input: String) {
 
 
         // println!("{chars:?}");
-        chars = max_subsequence(&mut chars, 12);
+        chars = max_subsequence(chars, 12);
         // println!("{chars:?}");
 
         largest = chars.iter().map(|x| x.to_string()).collect::<Vec<String>>().join("").parse().unwrap();
