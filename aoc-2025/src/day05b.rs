@@ -15,7 +15,7 @@ static TEST_DATA: &'static str =
 
 // create a range. check if number in range. repeat for all ranges. count 1 if present in any range
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Range {
     bot: usize,
     top: usize,
@@ -44,15 +44,51 @@ impl Range {
         !(id > self.top || id < self.bot)
     }
 
-    fn get_as_list(&self) -> Vec<usize> {
-        (self.bot..(self.top+1)).collect()
+    fn get_id_count(&self) -> usize {
+        self.top + 1 - self.bot
+    }
+
+    fn is_overlapping(&self, range: &Range) -> bool {
+        // is this range overlapping the other range
+        if range.contains_id(self.top) {
+            return true;
+        }
+        if range.contains_id(self.bot) {
+            return true;
+        }
+        return false;
+    }
+
+    fn combine_overlapping_range(&mut self, range: Range) {
+        if range.contains_id(self.top) {
+            self.top = range.top;
+        }
+        if range.contains_id(self.bot) {
+            self.bot = range.bot;
+        }
     }
 }
 
-fn combine_overlapping_lists(list1: &mut Vec<usize>, list2: Vec<usize>) {
-    for number in list2 {
-        if list1.contains(&number) { continue };
-        list1.push(number);
+trait Unique<T> {
+    fn push_unique(&mut self, range: T);
+}
+
+impl Unique<Range> for Vec<Range> {
+    fn push_unique(&mut self, range: Range) {
+        if self.contains(&range) { return };
+        self.push(range);
+    }
+}
+
+trait Poppy<T> {
+    fn pop_back(&mut self) -> Option<T>;
+}
+impl Poppy<Range> for Vec<Range> {
+    fn pop_back(&mut self) -> Option<Range> {
+        self.reverse();
+        let pop = self.pop();
+        self.reverse();
+        pop
     }
 }
 
@@ -60,7 +96,7 @@ fn combine_overlapping_lists(list1: &mut Vec<usize>, list2: Vec<usize>) {
 pub fn main(input: String) {
 
     let data = &input.trim();
-    let data = TEST_DATA;
+    // let data = TEST_DATA;
 
     let (range_text, id_text) = data.split_once("\n\n").unwrap();
 
@@ -79,17 +115,36 @@ pub fn main(input: String) {
 
     // processing
     let mut counter: usize = 0;
-    let mut cumulative_list: Vec<usize> = vec![];
+    let mut combined_ranges: Vec<Range> = vec![];
 
-    for range in ranges {
-        let list: Vec<usize> = range.get_as_list();
-        dbg!(&list);
-        combine_overlapping_lists(&mut cumulative_list, list);
+
+    let mut loops = 0;
+    loop {
+
+        let mut overlaps: usize = 0;
+
+        let mut cmp_range = ranges.pop_back().unwrap();
+
+        for range in ranges.clone() {
+            if cmp_range.is_overlapping(&range) {
+                overlaps += 1;
+                cmp_range.combine_overlapping_range(range)
+            }
+        }
+
+        ranges.push_unique(cmp_range);
+
+
+        // dbg!(&ranges, overlaps);
+
+        loops += 1;
+        if overlaps == 0 && loops >= 10000 /* brute-force number of loops lmao */ { break };
     }
-    
-    counter = cumulative_list.len();
+
+    counter = ranges.iter()
+        .map(|r| r.get_id_count())
+        .sum();
 
 
     println!("{counter}")
 }
-
