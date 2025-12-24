@@ -137,7 +137,7 @@ pub fn main(input: String) {
 
 
     let mut prev_count = 0;
-    while true {
+    loop {
 
         // println!("{}", grid);
 
