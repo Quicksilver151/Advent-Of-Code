@@ -150,11 +150,11 @@ fn get_object_positions(objects: &Vec<Object>, target_object: Object) -> Vec<usi
 pub fn main(input: String) {
 
     let data = input;
-    // let data = TEST_DATA;
+    let data = TEST_DATA;
 
     let mut manifold: Manifold = Manifold::from_string(data.to_owned());
 
     let splits: usize = manifold.simulate_and_count_splits();
 
-    println!("{}", splits);
+    println!("{}\n{}", manifold, splits);
 }
