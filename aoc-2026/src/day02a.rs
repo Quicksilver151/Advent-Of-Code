@@ -1,4 +1,4 @@
-use std::{char, string};
+use std::{char, io::SeekFrom::Current, string, sync::WaitTimeoutResult};
 
 
 static TEST_DATA: &'static str =
@@ -45,16 +45,14 @@ fn to_enum(charachter: char) -> Waypoint {
 
 pub fn main(input: String) {
 
-    let data: String = input.trim_end().into(); //data doenst include first instruction
-
-    let mut last_waypoint = Waypoint::Blue; //hardcoded first intruction
+    let data: String = input.trim_end().into();
 
     let mut sum_distance: isize = 0;
-    let mut distance = Waypoint::Red.get_distance_to(last_waypoint.clone());
-    sum_distance += distance;
+    let mut distance: isize = 0;
+    let mut iter = data.chars().into_iter().map(to_enum);
+    let mut last_waypoint: Waypoint = Waypoint::Red;
 
-    for i in data.chars().into_iter().map(to_enum) {
-
+    for i in iter {
         distance = last_waypoint.get_distance_to(i.clone());
         sum_distance += distance;
 
