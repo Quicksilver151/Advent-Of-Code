@@ -5,6 +5,7 @@ enum Object {
     Ground
 }
 
+#[derive(Debug)]
 struct Forest {
     grid: Vec<Vec<Object>>,
 }
@@ -12,6 +13,24 @@ struct Forest {
 impl Forest {
     fn get_obect_at_coords(&self, x:usize, y:usize) -> Object {
         return self.grid[x][y];
+    }
+
+    fn from_string(data: String) -> Forest {
+        let grid: Vec<Vec<Object>> = data.split('\n')
+            .into_iter()
+            .map(|row| {
+                row.chars().map( |c| {
+                        match c {
+                            '.' => Object::Ground,
+                            '#' => Object::Tree,
+                            _ => todo!("why is there any other char in input?")
+                        }
+                    }
+                ).collect()
+            }
+            ).collect();
+
+        Forest { grid }
     }
 }
 
@@ -35,5 +54,9 @@ pub fn main(input: String) {
     let data = input;
     let data = TEST_DATA;
 
-    println!("{}", data);
+    let data: Forest = Forest::from_string(data.to_owned());
+
+    dbg!(data);
+
+    // println!("{}", data);
 }
