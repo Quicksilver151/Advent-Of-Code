@@ -1,7 +1,7 @@
-use std::fmt::Display;
+use std::{collections::{BTreeSet, HashSet}, fmt::Display};
 
-#[derive(Debug)]
-struct Size {
+#[derive(Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+struct Vec2 {
     x: usize,
     y: usize,
 }
@@ -15,7 +15,12 @@ struct Tree {
 #[derive(Debug)]
 struct Forest {
     trees: Vec<Tree>,
-    size: Size,
+    size: Vec2,
+}
+
+#[derive(Debug, PartialEq, Eq, Hash)]
+struct Square {
+    corners: BTreeSet<Vec2>,
 }
 
 impl Display for Forest {
@@ -39,7 +44,7 @@ impl Display for Forest {
 
 impl Forest {
     fn from_string(data: String) -> Forest {
-        let size: Size = Size {
+        let size: Vec2 = Vec2 {
             x: data.split('\n').count(),
             y: data.find('\n').expect("no newline in dataset?"),
         };
@@ -94,6 +99,24 @@ pub fn main(input: String) {
 
     let forest: Forest = Forest::from_string(data.to_owned());
     // let forest: Forest = Forest { trees: vec![Tree{x:10,y:3}, Tree{x:0, y:2}], size: Size { x: 30, y: 30 } };
+    
+    // let squares: Vec<Square> = vec![
+    //     Square { tr: Vec2 { x: 1, y: 1 }, tl: Vec2 { x: 3, y: 1}, bl: Vec2 {x: 1, y: 3}, br: Vec2 { x: 3, y: 3 }},
+    //     Square { tr: Vec2 { x: 2, y: 2 }, tl: Vec2 { x: 3, y: 2}, bl: Vec2 {x: 2, y: 3}, br: Vec2 { x: 3, y: 3 }},
+    //     Square { tr: Vec2 { x: 1, y: 1 }, tl: Vec2 { x: 3, y: 1}, bl: Vec2 {x: 1, y: 3}, br: Vec2 { x: 3, y: 3 }},
+    // ];
+
+
+    let squares: Vec<Square> = vec![
+        Square {corners: BTreeSet::from([Vec2 { x: 1, y: 1 }, Vec2 { x: 3, y: 1}, Vec2 {x: 1, y: 3}, Vec2 { x: 3, y: 3 }])},
+        Square {corners: BTreeSet::from([Vec2 { x: 2, y: 2 }, Vec2 { x: 3, y: 2}, Vec2 {x: 2, y: 3}, Vec2 { x: 3, y: 3 }])},
+        Square {corners: BTreeSet::from([Vec2 { x: 1, y: 1 }, Vec2 { x: 3, y: 1}, Vec2 {x: 1, y: 3}, Vec2 { x: 3, y: 3 }])},
+        Square {corners: BTreeSet::from([Vec2 { x: 3, y: 2 }, Vec2 { x: 2, y: 3}, Vec2 {x: 3, y: 3}, Vec2 { x: 2, y: 2 }])},
+    ];
+
+    let squares = squares.into_iter().collect::<HashSet<Square>>().into_iter().collect::<Vec<Square>>();
+
+    dbg!(squares);
 
     println!("");
     println!("{forest}");
