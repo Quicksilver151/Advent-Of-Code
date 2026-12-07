@@ -103,10 +103,10 @@ impl Forest {
         Forest { trees, size }
     }
 
-    fn draw_square(&self, square: Square) {
+    fn draw_square(&self, square: &Square) {
         let mut forest: Vec<Vec<char>> = vec![vec!['.'; self.size.x as usize]; self.size.y as usize];
 
-        for corner in square.corners {
+        for corner in square.corners.iter() {
             forest[corner.y as usize][corner.x as usize] = '#';
         }
 
@@ -184,6 +184,9 @@ pub fn main(input: String) {
     let squares = squares.into_iter().collect::<HashSet<Square>>().into_iter().collect::<Vec<Square>>();
 
 
+    for square in squares.iter() {
+        forest.draw_square(square);
+    }
     let square_count = squares.len();
 
     println!("{forest}");
